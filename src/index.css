@@ -199,6 +199,11 @@ app-layout {
   font-weight: 700;
 }
 
+.logout-button{
+  margin-top: px;
+  border-radius: 15px;
+}
+
 /* Hero */
 .hero{
   min-height: 280px;
