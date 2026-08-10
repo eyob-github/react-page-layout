@@ -1,31 +1,38 @@
-import React from "react";
+import { useNavigate } from "react-router-dom";
 
-function Header() {
+export default function Header() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("isAuthenticated");
+    navigate("/login");
+  }
+
   return (
     <header className="header">
       <div className="header-brand">
-        <div className="logo">IMS</div>
+        <div className="logo">SP</div>
 
         <div>
-          <h1>IMS Pilot</h1>
-          <p>inventory Management</p>
+          <h1>StockPilot</h1>
+          <p>Inventory Management</p>
         </div>
       </div>
 
       <div className="header-actions">
-        <button type="button" className="notification-button">
-          Notification
-        </button>
         <div className="user-profile">
-          <div className="avatar">EB</div>
+          <div className="avatar">AD</div>
+
           <div>
-            <strong>Eyob Berhe</strong>
-            <span> Administrator</span>
+            <strong>Administrator</strong>
+            <span>Admin</span>
           </div>
         </div>
+
+        <button type="button" className="logout-button" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
     </header>
   );
 }
-
-export default Header;

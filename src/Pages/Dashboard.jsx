@@ -68,6 +68,7 @@ export default function Dashboard() {
                 <strong>Wireless Keyboard</strong>
                 <span>SKU: KB-204</span>
               </div>
+
               <p>3 left</p>
             </div>
 
@@ -76,15 +77,8 @@ export default function Dashboard() {
                 <strong>USB-C Adapter</strong>
                 <span>SKU: UA-108</span>
               </div>
-              <p>5 left</p>
-            </div>
 
-            <div className="alert-item">
-              <div>
-                <strong>Office Chair</strong>
-                <span>SKU: OC-502</span>
-              </div>
-              <p>2 left</p>
+              <p>5 left</p>
             </div>
           </div>
         </article>

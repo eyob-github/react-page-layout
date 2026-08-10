@@ -1,50 +1,44 @@
-import React from "react"; // Required for older React versions
-import { FaHome } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
 const menuItems = [
- "Home",
-  "Products",
-  "Inventory",
-  "Sales",
-  "Suppliers",
-  "Customers",
-  "Users",
-  "Reports",
-  "Settings",
+  {
+    name: "Dashboard",
+    path: "/dashboard",
+    end: true,
+  },
+  {
+    name: "Sales",
+    path: "/dashboard/sales",
+  },
+  {
+    name: "Users",
+    path: "/dashboard/users",
+  },
+  {
+    name: "Reports",
+    path: "/dashboard/reports",
+  },
 ];
 
-function Sidebar() {
+export default function Sidebar() {
   return (
     <aside className="sidebar">
       <p className="sidebar-title">Main menu</p>
-      <FaHome />
+
       <nav className="sidebar-navigation">
-        {menuItems?.map((item, index) => (
-          <a
-            key={item}
-            href={`#${item.toLowerCase()}`}
-            className={index === 0 ? "sidebar-link active" : "sidebar-link"}
+        {menuItems.map((item) => (
+          <NavLink
+            key={item.name}
+            to={item.path}
+            end={item.end}
+            className={({ isActive }) =>
+              isActive ? "sidebar-link active" : "sidebar-link"
+            }
           >
-            {item}
-          </a>
+            {item.name}
+          </NavLink>
         ))}
       </nav>
-
-      <div className="sidebar-help">
-        <h3>Need help?</h3>
-        <p>Visit the support center for assistance.</p>
-        <button type="button">Contact Support</button>
-      </div>
-
-      <div className="logout">
-        <button type="button" className="logout-button">
-          Logout
-        </button>
-      </div>
     </aside>
   );
-
-
 }
-
-export default Sidebar;
